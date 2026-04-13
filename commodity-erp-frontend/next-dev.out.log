@@ -1,0 +1,32 @@
+
+> commodity-erp-frontend@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.2.2 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 1402ms
+Creating turbopack project {
+  dir: 'C:\\Users\\Haroon Traders\\Documents\\Comm_App\\commodity-erp-frontend',
+  testMode: true
+}
+
+ GET /invoices 200 in 4.4s (next.js: 1538ms, application-code: 2.9s)
+ GET /invoices 200 in 1459ms (next.js: 88ms, application-code: 1371ms)
+ GET /deals 200 in 941ms (next.js: 172ms, application-code: 770ms)
+ GET /liftings 200 in 541ms (next.js: 270ms, application-code: 272ms)
+ GET /invoices 200 in 320ms (next.js: 28ms, application-code: 292ms)
+ GET /liftings 200 in 149ms (next.js: 19ms, application-code: 130ms)
+ GET /deals 200 in 199ms (next.js: 17ms, application-code: 181ms)
+ GET /liftings 200 in 189ms (next.js: 14ms, application-code: 175ms)
+ GET /deals 200 in 231ms (next.js: 35ms, application-code: 196ms)
+ GET /liftings 200 in 97ms (next.js: 24ms, application-code: 73ms)
+ GET /liftings 200 in 289ms (next.js: 26ms, application-code: 263ms)
+ GET /invoices 200 in 417ms (next.js: 36ms, application-code: 381ms)
+ GET /deals 200 in 168ms (next.js: 22ms, application-code: 146ms)
+ GET /liftings 200 in 514ms (next.js: 39ms, application-code: 475ms)
+ GET /deals 200 in 181ms (next.js: 76ms, application-code: 105ms)
+ GET /liftings 200 in 653ms (next.js: 180ms, application-code: 473ms)
+ GET /invoices 200 in 1012ms (next.js: 25ms, application-code: 987ms)
+ GET /deals 200 in 566ms (next.js: 163ms, application-code: 403ms)
+✓ Finished writing to filesystem cache in 16.6s

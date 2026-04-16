@@ -102,8 +102,33 @@ class ReceiverScheduleSerializer(serializers.ModelSerializer):
         return clamp_remaining(obj.expected_qty, obj.lifted_quantity)
 
 
+class LiftingNestedSerializer(serializers.ModelSerializer):
+    """Simplified lifting serializer for nesting in DealSerializer"""
+    receiver_schedule = serializers.PrimaryKeyRelatedField(read_only=True)
+    receiver_name = serializers.SerializerMethodField()
+    invoice_party_name = serializers.CharField(source="invoice_party.name", read_only=True)
+
+    class Meta:
+        model = Lifting
+        fields = [
+            "id",
+            "receiver_schedule",
+            "invoice_no",
+            "vehicle_no",
+            "quantity_mt",
+            "invoice_party_name",
+            "receiver_name",
+            "dispatch_date",
+        ]
+        read_only_fields = fields
+
+    def get_receiver_name(self, obj: Lifting) -> str | None:
+        return obj.receiver_schedule.receiver.name if obj.receiver_schedule else None
+
+
 class DealSerializer(serializers.ModelSerializer):
     receiver_schedules = ReceiverScheduleSerializer(many=True, required=False)
+    liftings = LiftingNestedSerializer(many=True, read_only=True)
     commodity = serializers.CharField(write_only=True, required=False)
     commodity_id = serializers.IntegerField(read_only=True)
     commodity_name = serializers.CharField(source="commodity.name", read_only=True)
@@ -124,8 +149,7 @@ class DealSerializer(serializers.ModelSerializer):
             "id",
             "contract_id",
             "deal_date",
-            "delivery_start_date",
-            "delivery_end_date",
+            "unit",
             "commodity",
             "commodity_id",
             "commodity_name",
@@ -151,6 +175,7 @@ class DealSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
             "receiver_schedules",
+            "liftings",
             "total_commission_earned",
             "total_commission_received",
         ]
@@ -173,6 +198,7 @@ class DealSerializer(serializers.ModelSerializer):
             "deal_amount",
             "total_commission_earned",
             "total_commission_received",
+            "liftings",
         ]
 
     def get_remaining_qty(self, obj: Deal) -> Decimal:
@@ -421,6 +447,7 @@ class LiftingSerializer(serializers.ModelSerializer):
             "deal_contract_id",
             "receiver_schedule",
             "receiver_name",
+            "invoice_no",
             "vehicle_no",
             "quantity_mt",
             "invoice_party",

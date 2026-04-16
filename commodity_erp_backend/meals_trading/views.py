@@ -9,7 +9,12 @@ from .serializers import DealSerializer, LiftingSerializer
 class DealViewSet(viewsets.ModelViewSet):
     queryset = (
         Deal.objects.select_related("commodity", "seller", "principal_buyer")
-        .prefetch_related("receiver_schedules__receiver", "receiver_schedules__invoice_party")
+        .prefetch_related(
+            "receiver_schedules__receiver",
+            "receiver_schedules__invoice_party",
+            "liftings__receiver_schedule__receiver",
+            "liftings__invoice_party",
+        )
         .order_by("-created_at")
     )
     serializer_class = DealSerializer

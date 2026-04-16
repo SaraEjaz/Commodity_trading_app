@@ -10,14 +10,16 @@ export interface DealReceiverSchedule {
   invoice_party_name: string | null;
   payment_responsibility: string;
   remarks: string | null;
+  invoice_no?: string | null;
+  vehicle_no?: string | null;
+  payment_status?: string | null;
 }
 
 export interface DealRecord {
   id: number;
   contract_id: string;
   deal_date: string;
-  delivery_start_date: string | null;
-  delivery_end_date: string | null;
+  unit: string;
   commodity_id: number;
   commodity_name: string;
   total_qty: string;

@@ -23,7 +23,11 @@ def format_decimal(value: Decimal) -> str:
     return f"{quantize_amount(value):.2f}"
 
 
-def resolve_next_invoice_no() -> str:
+def resolve_next_invoice_no(lifting: Lifting) -> str:
+    """Use invoice_no from lifting if provided, otherwise generate one."""
+    if lifting.invoice_no:
+        return lifting.invoice_no
+    # Fallback auto-generation if not provided
     last_invoice = ShipmentInvoice.objects.select_for_update().order_by("id").last()
     invoice_number = (last_invoice.id + 1) if last_invoice else 1
     return f"MD-INV-{timezone.now().year}-{invoice_number:04d}"
@@ -132,7 +136,7 @@ def generate_shipment_invoices_for_lifting(lifting: Lifting) -> list[ShipmentInv
 
         created_invoices.append(
             ShipmentInvoice.objects.create(
-                invoice_no=resolve_next_invoice_no(),
+                invoice_no=resolve_next_invoice_no(lifting),
                 deal=deal,
                 lifting=lifting,
                 main_buyer=deal.principal_buyer,

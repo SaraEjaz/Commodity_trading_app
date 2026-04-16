@@ -1,8 +1,8 @@
 from django.urls import path, include
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import SimpleRouter
 from .views import DealViewSet, LiftingViewSet
 
-router = DefaultRouter()
+router = SimpleRouter()
 router.register(r'deals', DealViewSet, basename='deal')
 router.register(r'liftings', LiftingViewSet, basename='lifting')
 

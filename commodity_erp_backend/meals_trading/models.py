@@ -18,11 +18,14 @@ class Deal(models.Model):
         ('PERCENTAGE', 'Percentage'),
         ('FIXED', 'Fixed Amount'),
     )
+    UNIT_CHOICES = (
+        ('MT', 'Metric Tons'),
+        ('KG', 'Kilograms'),
+    )
 
     contract_id = models.CharField(max_length=100, unique=True)
-    deal_date = models.DateField(auto_now_add=True)
-    delivery_start_date = models.DateField(null=True, blank=True)
-    delivery_end_date = models.DateField(null=True, blank=True)
+    deal_date = models.DateField(default=__import__('django.utils.timezone', fromlist=['now']).now)
+    unit = models.CharField(max_length=10, choices=UNIT_CHOICES, default='MT')
     commodity = models.ForeignKey(Commodity, on_delete=models.PROTECT)
     total_qty = models.DecimalField(max_digits=12, decimal_places=2, help_text="Total Quantity in Metric Tons")
     seller_rate = models.DecimalField(max_digits=12, decimal_places=2, default=0)
@@ -72,6 +75,7 @@ class ReceiverSchedule(models.Model):
 class Lifting(models.Model):
     deal = models.ForeignKey(Deal, related_name='liftings', on_delete=models.CASCADE)
     receiver_schedule = models.ForeignKey(ReceiverSchedule, related_name='liftings', on_delete=models.SET_NULL, null=True, blank=True)
+    invoice_no = models.CharField(max_length=100, blank=True, help_text="Manual invoice number provided by user")
     vehicle_no = models.CharField(max_length=50)
     quantity_mt = models.DecimalField(max_digits=12, decimal_places=2)
     invoice_party = models.ForeignKey(Party, on_delete=models.PROTECT, limit_choices_to={'party_type': 'INVOICE_PARTY'})

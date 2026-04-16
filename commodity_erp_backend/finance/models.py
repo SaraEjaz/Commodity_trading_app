@@ -8,7 +8,7 @@ class ShipmentInvoice(models.Model):
         ("Seller", "Seller"),
     )
 
-    invoice_no = models.CharField(max_length=100, unique=True)
+    invoice_no = models.CharField(max_length=100, blank=True, help_text="Manual invoice number from lifting dispatch")
     deal = models.ForeignKey(Deal, related_name='invoices', on_delete=models.PROTECT)
     lifting = models.ForeignKey(Lifting, related_name='invoices', on_delete=models.CASCADE)
     
